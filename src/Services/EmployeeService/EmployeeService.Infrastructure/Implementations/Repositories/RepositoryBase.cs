@@ -14,28 +14,35 @@ internal abstract class RepositoryBase<TEntity> : IRepository<TEntity> where TEn
         _dbSet = dbContext.Set<TEntity>();
     }
 
-    public virtual async Task CreateAsync(TEntity entity, CancellationToken cancellationToken = default)
+    public async Task CreateAsync(TEntity entity, CancellationToken cancellationToken = default)
     {
         await _dbSet.AddAsync(entity, cancellationToken);
-        await _context.SaveChangesAsync();
+        await _context.SaveChangesAsync(cancellationToken);
     }
 
-    public virtual async Task DeleteAsync(int id, CancellationToken cancellationToken = default)
+    public async Task DeleteAsync(int id, CancellationToken cancellationToken = default)
     {
         var entity = await _dbSet.FindAsync(id, cancellationToken);
-        _dbSet.Remove(entity!);
-        await _context.SaveChangesAsync();
+
+        if (entity == null)
+        {
+            return;
+        }
+
+        _dbSet.Remove(entity);
+        await _context.SaveChangesAsync(cancellationToken);
     }
 
-    public virtual async Task<TEntity> GetAsync(int id, CancellationToken cancellationToken = default)
+    public async Task<TEntity?> GetAsync(int id, CancellationToken cancellationToken = default)
     {
         var entity = await _dbSet.FindAsync(id, cancellationToken);
-        return entity!;
+
+        return entity;
     }
 
-    public virtual async Task UpdateAsync(TEntity entity, CancellationToken cancellationToken = default)
+    public async Task UpdateAsync(TEntity entity, CancellationToken cancellationToken = default)
     {
         _dbSet.Update(entity);
-        await _context.SaveChangesAsync();
+        await _context.SaveChangesAsync(cancellationToken);
     }
 }

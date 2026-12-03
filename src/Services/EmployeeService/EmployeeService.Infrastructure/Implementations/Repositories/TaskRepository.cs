@@ -48,11 +48,11 @@ internal sealed class TaskRepository : RepositoryBase<TaskEntity>, ITaskReposito
 
         if (entities.Count > paginationParams.PageSize)
         {
-            nextCursor = entities[^1].Id;
-
             entities = entities
                 .Take(paginationParams.PageSize)
                 .ToList();
+
+            nextCursor = entities[^1].Id;
         }
 
         return new PaginationResult<TaskEntity>(entities, nextCursor);

@@ -23,7 +23,7 @@ public sealed class EmployeeUpdateViewModel
 
     public DateOnly EmploymentDate { get; set; }
 
-    public string AvatarUrl { get; set; } = string.Empty;
+    public string? AvatarUrl { get; set; } = string.Empty;
 
     public IFormFile? NewAvatar { get; set; }
 }

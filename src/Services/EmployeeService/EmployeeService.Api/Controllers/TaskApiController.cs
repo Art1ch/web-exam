@@ -3,9 +3,6 @@ using EmployeeService.Application.Commands.Task.Delete;
 using EmployeeService.Application.Commands.Task.Update;
 using EmployeeService.Application.Queries.Task.Get;
 using EmployeeService.Application.Queries.Task.GetEntities;
-using EmployeeService.Application.Request.Task;
-using EmployeeService.Application.Responses.Task;
-using MapsterMapper;
 using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -16,64 +13,55 @@ namespace EmployeeService.Api.Controllers;
 [Route("api/v1/tasks")]
 [ApiController]
 public sealed class TaskApiController(
-    IMapper mapper,
     ISender sender
 ) : ControllerBase
 {
     [HttpGet("{id:int}")]
-    public async Task<ActionResult<GetTaskResponse>> Get([FromRoute] int id)
+    public async Task<ActionResult<GetTaskEntitiesQueryResult>> Get([FromRoute] int id)
     {
         var query = new GetTaskQuery(id);
 
         var queryResult = await sender.Send(query);
 
-        var response = mapper.Map<GetTaskResponse>(queryResult);
+        if (queryResult == null)
+            return NotFound();
 
-        return response;
+        return Ok(queryResult);
     }
 
     [HttpGet]
-    public async Task<ActionResult<GetTaskEntitiesResponse>> GetEntities([FromQuery] GetTaskEntitiesRequest request)
+    public async Task<ActionResult<GetTaskEntitiesQueryResult>> GetEntities([FromQuery] GetTaskEntitiesQuery query)
     {
-        var query = mapper.Map<GetTaskEntitiesQuery>(request);
-
         var queryResult = await sender.Send(query);
 
-        var response = mapper.Map<GetTaskEntitiesResponse>(queryResult);
-
-        return response;
+        return Ok(queryResult);
     }
 
     [HttpPost]
-    public async Task<ActionResult<CreateTaskResponse>> Create([FromBody] CreateTaskRequest request)
+    public async Task<ActionResult> Create([FromBody] CreateTaskCommand command)
     {
-        var command = mapper.Map<CreateTaskCommand>(request);
+        await sender.Send(command);
 
-        var commandResult = await sender.Send(command);
-
-        var response = mapper.Map<CreateTaskResponse>(commandResult);
-
-        return response;
+        return Created();
     }
 
     [HttpPatch("{id:int}")]
-    public async Task<ActionResult<UpdateTaskResponse>> Update(int id, [FromBody] UpdateTaskRequest request)
+    public async Task<ActionResult> Update(int id, [FromBody] UpdateTaskCommand command)
     {
-        var command = mapper.Map<UpdateTaskCommand>(request) with { Id = id };
+        if (id != command.Id)
+            return BadRequest();
 
-        var commandResult = await sender.Send(command);
+        await sender.Send(command);
 
-        var response = mapper.Map<UpdateTaskResponse>(commandResult);
-
-        return response;
+        return NoContent();
     }
 
-    [HttpDelete("{id:int")]
-    public async Task<ActionResult<DeleteTaskResponse>> Delete([FromRoute] int id)
+    [HttpDelete("{id:int}")]
+    public async Task<ActionResult> Delete([FromRoute] int id)
     {
         var command = new DeleteTaskCommand(id);
 
-        var commandResult = await sender.Send(command);
+        await sender.Send(command);
 
         return NoContent();
     }

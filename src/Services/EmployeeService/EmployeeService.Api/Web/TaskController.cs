@@ -8,10 +8,12 @@ using EmployeeService.Application.Queries.Task.Get;
 using EmployeeService.Application.Queries.Task.GetEntities;
 using MapsterMapper;
 using MediatR;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace EmployeeService.Api.Web;
 
+[Authorize]
 [Route("tasks")]
 public sealed class TaskController(
     IMapper mapper,

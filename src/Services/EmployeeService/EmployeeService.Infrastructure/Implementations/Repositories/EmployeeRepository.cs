@@ -60,11 +60,11 @@ internal sealed class EmployeeRepository : RepositoryBase<EmployeeEntity>, IEmpl
 
         if (entities.Count > paginationParams.PageSize)
         {
-            nextCursor = entities[^1].Id;
-
             entities = entities
                 .Take(paginationParams.PageSize)
                 .ToList();
+
+            nextCursor = entities[^1].Id;
         }
 
         return new PaginationResult<EmployeeEntity>(entities, nextCursor);

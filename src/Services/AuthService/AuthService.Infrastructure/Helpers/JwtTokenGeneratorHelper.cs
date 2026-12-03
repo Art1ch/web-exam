@@ -1,4 +1,5 @@
-﻿using AuthService.Core.Entities;
+﻿using AuthService.Application.Abstractions;
+using AuthService.Core.Entities;
 using Microsoft.Extensions.Options;
 using Microsoft.IdentityModel.Tokens;
 using Shared.Settings;
@@ -8,7 +9,7 @@ using System.Text;
 
 namespace AuthService.Infrastructure.Helpers;
 
-internal sealed class JwtTokenGeneratorHelper
+internal sealed class JwtTokenGeneratorHelper : IJwtTokenGeneratorHelper
 {
     private readonly JwtSettings _jwtSettings;
 

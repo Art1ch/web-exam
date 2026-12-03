@@ -4,14 +4,17 @@ using MediatR;
 
 namespace EmployeeService.Application.Queries.Employee.Get;
 
-internal sealed class GetEmployeeQueryHander(
+internal sealed class GetEmployeeQueryHandler(
     IEmployeeRepository employeeRepository,
     IMapper mapper
-) : IRequestHandler<GetEmployeeQuery, GetEmployeeQueryResult>
+) : IRequestHandler<GetEmployeeQuery, GetEmployeeQueryResult?>
 {
-    public async Task<GetEmployeeQueryResult> Handle(GetEmployeeQuery request, CancellationToken cancellationToken)
+    public async Task<GetEmployeeQueryResult?> Handle(GetEmployeeQuery request, CancellationToken cancellationToken)
     {
         var employee = await employeeRepository.GetAsync(request.Id, cancellationToken);
+
+        if (employee == null)
+            return null;
 
         var result = mapper.Map<GetEmployeeQueryResult>(employee);
 

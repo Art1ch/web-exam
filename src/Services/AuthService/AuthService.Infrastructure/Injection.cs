@@ -24,8 +24,8 @@ public static class Injection
     private static IServiceCollection AddHelpers(this IServiceCollection services)
     {
         return services
-            .AddScoped<PasswordHasherHelper>()
-            .AddScoped<JwtTokenGeneratorHelper>();
+            .AddScoped<IPasswordHasherHelper, PasswordHasherHelper>()
+            .AddScoped<IJwtTokenGeneratorHelper, JwtTokenGeneratorHelper>();
     }
 
     private static IServiceCollection AddServices(this IServiceCollection services) =>

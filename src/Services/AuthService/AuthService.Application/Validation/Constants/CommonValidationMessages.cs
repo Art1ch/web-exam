@@ -11,9 +11,10 @@ public static class CommonValidationMessages
 
     public const string PasswordRequired = "Password is required.";
     public static readonly string PasswordLength =
-         $"Name must be between {CommonValidationConstants.MinPasswordLength} and {CommonValidationConstants.MaxPasswordLength} characters.";
+         $"Password must be between {CommonValidationConstants.MinPasswordLength} and {CommonValidationConstants.MaxPasswordLength} characters.";
     public static readonly string PasswordTooWeak = "Password must contain special symbols";
 
     public const string InvalidCredentials = "Invalid email or password.";
     public const string AccountAlreadyExists = "An account with this email already exists.";
+    public const string AccountIsCreating = "Currently this email is used in the creation of account. Try again later.";
 }

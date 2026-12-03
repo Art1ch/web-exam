@@ -2,6 +2,7 @@ using EmployeeService.Api.Extensions;
 using EmployeeService.Application;
 using EmployeeService.Infrastructure;
 using Shared.Extensions;
+using Shared.Middlewares;
 
 namespace EmployeeService.Api;
 
@@ -30,6 +31,7 @@ public class Program
         }
 
         app.UseRouting();
+        app.UseMiddleware<GlobalExceptionMiddleware>();
         app.UseAuthentication();
         app.UseAuthorization();
         app.MapStaticAssets();

@@ -3,7 +3,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace AuthService.Infrastructure.Context;
 
-internal sealed class AuthDbContext : DbContext
+internal class AuthDbContext : DbContext
 {
     public AuthDbContext(DbContextOptions<AuthDbContext> options) : base(options)
     {
@@ -11,4 +11,14 @@ internal sealed class AuthDbContext : DbContext
     }
 
     public DbSet<AccountEntity> Accounts { get; set; }
+
+    protected override void OnModelCreating(ModelBuilder modelBuilder)
+    {
+        base.OnModelCreating(modelBuilder);
+
+        modelBuilder.Entity<AccountEntity>(x =>
+        {
+            x.HasIndex(x => x.Email).IsUnique();
+        });
+    }
 }

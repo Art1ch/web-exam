@@ -30,6 +30,8 @@ public abstract class TaskValidatorBase<T> : ValidatorBase<T>
         RuleFor(expression)
             .NotNull()
             .WithMessage(TaskValidationMessages.TaskStateRequired)
+            .IsInEnum()
+            .WithMessage(TaskValidationMessages.TaskStateInvalid)
             .Must(state => state != TaskState.Unspecified)
             .WithMessage(TaskValidationMessages.TaskStateInvalid);
     }

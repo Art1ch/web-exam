@@ -8,10 +8,12 @@ using EmployeeService.Application.Queries.Employee.Get;
 using EmployeeService.Application.Queries.Employee.GetEntities;
 using MapsterMapper;
 using MediatR;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace EmployeeService.Api.Web;
 
+[Authorize]
 [Route("employees")]
 public sealed class EmployeeController(
     IMapper mapper,

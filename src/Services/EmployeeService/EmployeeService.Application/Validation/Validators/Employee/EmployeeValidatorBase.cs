@@ -41,7 +41,7 @@ public abstract class EmployeeValidatorBase<T> : ValidatorBase<T>
             .WithMessage(EmployeeValidationMessages.EmploymentDateNotInFuture);
     }
 
-    protected void ValidateAvatarFormFile(Expression<Func<T, IFormFile>> expression)
+    protected void ValidateAvatarFormFile(Expression<Func<T, IFormFile?>> expression)
     {
         RuleFor(expression)
             .Must(file => file is null || file.Length <= EmployeeValidationConstants.MaxAvatarSize)

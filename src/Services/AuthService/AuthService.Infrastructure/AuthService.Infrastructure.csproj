@@ -20,4 +20,9 @@
 	  <ProjectReference Include="..\AuthService.Core\AuthService.Core.csproj" />
 	</ItemGroup>
 
+	<ItemGroup>
+		<InternalsVisibleTo Include="AuthService.UnitTests" />
+		<InternalsVisibleTo Include="DynamicProxyGenAssembly2" />
+	</ItemGroup>
+
 </Project>

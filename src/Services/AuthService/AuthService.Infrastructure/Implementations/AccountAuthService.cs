@@ -5,15 +5,14 @@ using AuthService.Application.Results;
 using AuthService.Application.Validation.Constants;
 using AuthService.Core.Entities;
 using AuthService.Infrastructure.Context;
-using AuthService.Infrastructure.Helpers;
 using Microsoft.EntityFrameworkCore;
 
 namespace AuthService.Infrastructure.Implementations;
 
 internal sealed class AccountAuthService(
-    AuthDbContext context,
-    PasswordHasherHelper passwordHasher,
-    JwtTokenGeneratorHelper jwtTokenGenerator
+    IPasswordHasherHelper passwordHasher,
+    IJwtTokenGeneratorHelper jwtTokenGenerator,
+    AuthDbContext context
 ) : IAuthService
 {
     public async Task<LoginResult> LoginAsync(LoginCommand command, CancellationToken cancellationToken = default)
@@ -51,8 +50,16 @@ internal sealed class AccountAuthService(
             PasswordHash = passwordHash,
         };
 
-        await context.Accounts.AddAsync(account, cancellationToken);
-        await context.SaveChangesAsync(cancellationToken);  
+        try
+        {
+            await context.Accounts.AddAsync(account, cancellationToken);
+            await context.SaveChangesAsync(cancellationToken);
+        }
+
+        catch (DbUpdateException)
+        {
+            return new RegisterResult(false, CommonValidationMessages.AccountIsCreating);
+        }
 
         return new RegisterResult(true, null);
     }

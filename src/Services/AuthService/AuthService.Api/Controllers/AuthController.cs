@@ -1,8 +1,6 @@
 ﻿using AuthService.Application.Commands.Login;
 using AuthService.Application.Commands.Register;
-using AuthService.Application.Requests;
-using AuthService.Application.Responses;
-using MapsterMapper;
+using AuthService.Application.Results;
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
 
@@ -11,31 +9,22 @@ namespace AuthService.Api.Controllers;
 [Route("api/v1/auth")]
 [ApiController]
 public sealed class AuthController(
-    IMapper mapper,
     ISender sender
 ) : ControllerBase
 {
     [HttpPost("register")]
-    public async Task<ActionResult<RegisterResponse>> Register([FromBody] RegisterRequest request)
+    public async Task<ActionResult<RegisterResult>> Register([FromBody] RegisterCommand command)
     {
-        var command = mapper.Map<RegisterCommand>(request);
-
         var commandResult = await sender.Send(command);
 
-        var response = mapper.Map<RegisterResponse>(commandResult);
-
-        return Ok(response);
+        return Ok(command);
     }
 
     [HttpPost("login")]
-    public async Task<ActionResult<LoginResponse>> Login([FromBody] LoginRequest request)
+    public async Task<ActionResult<LoginResult>> Login([FromBody] LoginCommand command)
     {
-        var command = mapper.Map<LoginCommand>(request);
-
         var commandResult = await sender.Send(command);
 
-        var response = mapper.Map<LoginResponse>(commandResult);
-
-        return Ok(response);
+        return Ok(commandResult);
     }
 }

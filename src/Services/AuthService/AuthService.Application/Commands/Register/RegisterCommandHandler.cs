@@ -1,20 +1,17 @@
 ﻿using AuthService.Application.Abstractions;
-using MapsterMapper;
+using AuthService.Application.Results;
 using MediatR;
 
 namespace AuthService.Application.Commands.Register;
 
 internal sealed class RegisterCommandHandler(
-    IMapper mapper,
     IAuthService authService
-) : IRequestHandler<RegisterCommand, RegisterCommandResult>
+) : IRequestHandler<RegisterCommand, RegisterResult>
 {
-    public async Task<RegisterCommandResult> Handle(RegisterCommand request, CancellationToken cancellationToken)
+    public async Task<RegisterResult> Handle(RegisterCommand request, CancellationToken cancellationToken)
     {
         var authResult = await authService.RegisterAsync(request, cancellationToken);
 
-        var commandResult = mapper.Map<RegisterCommandResult>(authResult);
-
-        return commandResult;
+        return authResult;
     }
 }

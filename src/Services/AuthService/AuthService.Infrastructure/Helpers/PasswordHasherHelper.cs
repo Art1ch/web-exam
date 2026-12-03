@@ -1,8 +1,9 @@
-﻿using BCrypt.Net;
+﻿using AuthService.Application.Abstractions;
+using BCrypt.Net;
 
 namespace AuthService.Infrastructure.Helpers;
 
-internal sealed class PasswordHasherHelper
+internal sealed class PasswordHasherHelper : IPasswordHasherHelper
 {
     private const int _workFactor = 12;
     private const HashType _hashType = HashType.SHA384;

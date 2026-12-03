@@ -8,6 +8,8 @@ public sealed class TaskUpdateViewModel
 {
     [Range(1, int.MaxValue, ErrorMessage = "Id is required.")]
     public int Id { get; set; }
+    
+    public int EmployeeId { get; set; }
 
     [Required(ErrorMessage = "Task name is required.")]
     [StringLength(TaskValidationConstants.MaxNameLength, MinimumLength = TaskValidationConstants.MinNameLength,
