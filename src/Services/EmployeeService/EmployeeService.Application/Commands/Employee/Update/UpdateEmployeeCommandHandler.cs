@@ -22,7 +22,7 @@ internal sealed class UpdateEmployeeCommandHandler(
             entity.AvatarUrl = newAvatarUrl;
         }
 
-        await employeeRepository.UpdateAsync(entity);
+        await employeeRepository.UpdateAsync(entity, cancellationToken);
 
         return new UpdateEmployeeCommandResult();
     }
