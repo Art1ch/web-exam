@@ -1,7 +1,7 @@
 using AuthService.Application;
 using AuthService.Infrastructure;
 using Shared.Extensions;
-using EmployeeService.Api.Extensions;
+using AuthService.Api.Extensions;
 using Shared.Middlewares;
 
 var builder = WebApplication.CreateBuilder(args);

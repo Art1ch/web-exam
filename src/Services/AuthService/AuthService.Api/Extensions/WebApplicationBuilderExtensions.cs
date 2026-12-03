@@ -1,7 +1,7 @@
 ﻿using AuthService.Infrastructure.Settings;
 using Shared.Settings;
 
-namespace EmployeeService.Api.Extensions;
+namespace AuthService.Api.Extensions;
 
 internal static class WebApplicationBuilderExtensions
 {
